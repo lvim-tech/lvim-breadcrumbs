@@ -77,15 +77,19 @@ function M.check()
     -- answerable from the report
     local attached = vim.tbl_count(lsp.buffers)
     health.info(("attached buffers: %d"):format(attached))
-    local bufnr = vim.api.nvim_get_current_buf()
+    -- :checkhealth shows its report in a buffer of its own; the one it was run from is the alternate.
+    local bufnr = vim.fn.bufnr("#") > 0 and vim.fn.bufnr("#") or vim.api.nvim_get_current_buf()
     if lsp.has_tree(bufnr) then
-        health.ok("current buffer: LSP symbol tree cached")
+        health.ok("checked buffer: LSP symbol tree cached")
     elseif lsp.buffers[bufnr] then
-        health.info("current buffer: attached, first documentSymbol response pending")
+        health.info("checked buffer: attached, first documentSymbol response pending")
     elseif config.ts_fallback and ts.available(bufnr) then
-        health.ok("current buffer: no documentSymbol client — treesitter fallback covers it")
+        health.ok("checked buffer: no documentSymbol client — treesitter fallback covers it")
+    elseif vim.bo[bufnr].buftype ~= "" or vim.bo[bufnr].filetype == "" then
+        -- A scratch, special or unnamed buffer is not expected to get one, so that is no warning.
+        health.info("checked buffer is not a file with a type — open one and re-run to see its trail source")
     else
-        health.warn("current buffer: no documentSymbol client and no treesitter parser — no trail here")
+        health.warn("checked buffer: no documentSymbol client and no treesitter parser — no trail here")
     end
 
     if config.attach_winbar then
