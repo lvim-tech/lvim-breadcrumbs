@@ -41,7 +41,8 @@ self-rendered winbar.
 ## Installation
 
 With **lvim-installer** the plugin is part of the lvim-tech set. Standalone, with
-Neovim's native `vim.pack`:
+Neovim's native `vim.pack`.
+lvim-pack reads `lua/lvim-breadcrumbs/pack.lua` and installs the required plugins by itself; other plugin managers do not, so list them.
 
 ```lua
 vim.pack.add({

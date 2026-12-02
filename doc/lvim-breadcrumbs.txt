@@ -30,6 +30,11 @@ Buffers with no documentSymbol client fall back to the treesitter parser
 tree: the structural named-node ancestors (function / method / class / struct
 / enum / interface / module / field) in the same output shape.
 
+Requirements: Neovim >= 0.12 and lvim-utils. Optional: lvim-lsp (the shared
+kind-icon table) and lvim-icons (the `file_prefix` icon). Other plugin
+managers than lvim-pack must list lvim-tech/lvim-utils themselves; lvim-pack
+reads `lua/lvim-breadcrumbs/pack.lua` and installs it by itself.
+
 ==============================================================================
 2. SETUP                                        *lvim-breadcrumbs-setup*
 

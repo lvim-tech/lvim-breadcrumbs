@@ -2,8 +2,8 @@
 -- Diagnoses what makes an empty breadcrumb trail look like a bug: no documentSymbol client
 -- for the current buffer (and whether the ts fallback covers it), the kind-icon SOURCE
 -- (lvim-lsp's shared table vs the bundled copy — with a DRIFT warning when the bundled copy
--- no longer matches lvim-lsp's, so the two get resynced), the soft dependencies (lvim-icons
--- for the file prefix), and the winbar mode (hud segment vs attach_winbar). Read-only
+-- no longer matches lvim-lsp's, so the two get resynced), the optional dependency lvim-icons
+-- (the file prefix), and the winbar mode (hud segment vs attach_winbar). Read-only
 -- reporting — never mutates config or state.
 --
 ---@module "lvim-breadcrumbs.health"
