@@ -66,11 +66,11 @@ function M.check()
     check_icons(health)
 
     if pcall(require, "lvim-icons") then
-        health.ok("lvim-icons found (file_prefix icon)")
+        health.ok("lvim-icons found (file_prefix icon; image kind icons in its \"material\" mode)")
     elseif config.file_prefix then
-        health.warn("lvim-icons not found — file_prefix shows the bare filename (no icon)")
+        health.warn("lvim-icons not found — file_prefix shows the bare filename, kind icons stay Nerd glyphs")
     else
-        health.info("lvim-icons not found (file_prefix is off anyway)")
+        health.info("lvim-icons not found (kind icons stay Nerd glyphs)")
     end
 
     -- attach + source coverage for the CURRENT buffer, so "why is my trail empty" is

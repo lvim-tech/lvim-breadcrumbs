@@ -14,6 +14,7 @@
 
 local config = require("lvim-breadcrumbs.config")
 local locate = require("lvim-breadcrumbs.locate")
+local icons = require("lvim-utils.icons")
 
 local api = vim.api
 
@@ -36,6 +37,23 @@ local function paint(group, text, highlight)
         return text
     end
     return ("%%#%s#%s%%*"):format(group, text)
+end
+
+--- A kind / separator glyph painted in `group`: an image of it where lvim-icons draws UI icons as
+--- images ("material"), else the glyph itself. Plain text (`highlight = false`) always keeps the glyph —
+--- an image is nothing but its highlight group.
+---@param glyph string
+---@param group string
+---@param highlight boolean
+---@return string
+local function icon(glyph, group, highlight)
+    if highlight then
+        local r = icons.ui({ glyph = glyph, hl = group })
+        if r.image then
+            return paint(r.hl, r.glyph, true)
+        end
+    end
+    return paint(group, glyph, highlight)
 end
 
 --- The leading `icon filename` segment, or nil for an unnamed buffer. The icon + its colour
@@ -101,15 +119,18 @@ function M.location(opts)
 
     for i = first, #chain do
         local entry = chain[i]
-        local text = entry.icon ~= "" and (entry.icon .. " " .. escape(entry.name)) or escape(entry.name)
-        local seg = paint(entry.hl, text, highlight)
+        local seg = paint(entry.hl, escape(entry.name), highlight)
+        if entry.icon ~= "" then
+            seg = icon(entry.icon, entry.hl, highlight) .. paint(entry.hl, " ", highlight) .. seg
+        end
         if opts.clicks then
             seg = ("%%%d@v:lua.require'lvim-breadcrumbs.render'.on_click@%s%%X"):format(i, seg)
         end
         segs[#segs + 1] = seg
     end
 
-    return table.concat(segs, paint("LvimBreadcrumbsSeparator", " 󰅂 ", highlight))
+    local gap = paint("LvimBreadcrumbsSeparator", " ", highlight)
+    return table.concat(segs, gap .. icon("󰅂", "LvimBreadcrumbsSeparator", highlight) .. gap)
 end
 
 --- Mouse dispatch for the `%N@…@` regions: resolve the clicked WINDOW from the mouse, re-read

@@ -33,7 +33,8 @@ self-rendered winbar.
 - Neovim >= 0.12
 - [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette theming + config merge)
 - Optional: [lvim-lsp](https://github.com/lvim-tech/lvim-lsp) (shared kind-icon table),
-  [lvim-icons](https://github.com/lvim-tech/lvim-icons) (the `file_prefix` icon),
+  [lvim-icons](https://github.com/lvim-tech/lvim-icons) (the `file_prefix` icon;
+  in its "material" mode the kind glyphs and the separator are drawn as images too),
   [lvim-ts](https://github.com/lvim-tech/lvim-ts) (parser runtime for the treesitter
   fallback), [lvim-hud](https://github.com/lvim-tech/lvim-hud) (the chrome winbar the
   `hud_segment()` plugs into)
